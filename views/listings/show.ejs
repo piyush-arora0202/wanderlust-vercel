@@ -1,7 +1,11 @@
 <% layout("/layouts/boilerplate")%> 
 <script>
     const mapToken = "<%= process.env.MAP_TOKEN %>";
-    const listing = <%- JSON.stringify({ geometry: listing.geometry, location: listing.location }).replace(/</g, "\\u003c") %>;
+
+    const listing = <%- JSON.stringify({
+    geometry: listing.geometry,
+    location: listing.location
+    }).replace(/</g, "\\u003c") %>;
 </script>
 <div class="row mt-3"> 
     <div class="col-8 offset-3"> 
@@ -98,4 +102,5 @@
     </div>
 </div>
 
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js"></script>
 <script src="/js/map.js"></script>
